@@ -4,11 +4,13 @@ import Monitor from '../assets/Monitor.png'
 import Gamepad from '../assets/Gamepad.png'
 import Button from '../Component/Button'
 import CardSave from './CardSave'
+import BreadCrumb from '../Component/BreadCrumb'
 
 const Card = () => {
     return (
         <>
             <Container>
+                <BreadCrumb/>
                 <div className='w-full h-[840px]  mt-[180px]  '>
                     <div className='w-full h-[72px] flex justify-around items-center shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] rounded-[4px]'>
                         <p>Product</p>

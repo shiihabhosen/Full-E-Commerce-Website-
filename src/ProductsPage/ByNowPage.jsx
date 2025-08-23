@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Container from '../Component/Container';
 import byimg1 from '../assets/by1.png';
 import byimg2 from '../assets/by2.png';
@@ -17,6 +17,7 @@ import Gamepad from '../assets/Gamepad.png';
 import Keyboard from '../assets/Keyboard.png';
 import Monitor from '../assets/Monitor.png';
 import AllSectionHeadding from '../Component/AllSectionHeadding';
+import BreadCrumb from '../Component/BreadCrumb';
 
 const ByNowPage = () => {
     const [selectedColor, setSelectedColor] = useState('blue');
@@ -27,12 +28,30 @@ const ByNowPage = () => {
     ];
 
     const [selectedSize, setSelectedSize] = useState('M');
-
     const sizes = ['XS', 'S', 'M', 'L', 'XL'];
+
+    const [allproduct, setAllproduct] = useState([]);
+
+    async function GetProduct() {
+        try {
+            const response = await fetch('https://dummyjson.com/products');
+            const data = await response.json();
+            setAllproduct(data.products || []);
+
+        } catch (error) {
+            console.error("Error fetching products:", error);
+            setLoading(false);
+        }
+        console.log(allproduct)
+    }
+    useEffect(() => {
+        GetProduct();
+    }, []);
 
     return (
         <>
             <Container>
+                <BreadCrumb />
                 <div className='w-full h-[600px] flex items-center justify-between'>
                     <div className='w-[170px] h-full space-y-4'>
                         <div className='w-[170px] h-[138px] bg-[#F5F5F5] rounded-[4px] flex justify-center items-center'>
@@ -65,7 +84,7 @@ const ByNowPage = () => {
                         <div className='border-b-2 border-[#808080]'>
                             <h4 className='text-[20px] font-medium mt-4'>$192.00</h4>
                             <p className='py-[26px]'>
-                                PlayStation 5 Controller Skin High quality vinyl with air channel adhesive 
+                                PlayStation 5 Controller Skin High quality vinyl with air channel adhesive
                                 for easy bubble free install & mess free removal Pressure sensitive.
                             </p>
                         </div>
@@ -83,9 +102,8 @@ const ByNowPage = () => {
                                             className="sr-only"
                                         />
                                         <div
-                                            className={`w-6 h-6 rounded-full border-3 ${
-                                                selectedColor === color.name ? 'border-black' : 'border-transparent'
-                                            }`}
+                                            className={`w-6 h-6 rounded-full border-3 ${selectedColor === color.name ? 'border-black' : 'border-transparent'
+                                                }`}
                                             style={{ backgroundColor: color.hex }}
                                         ></div>
                                     </label>
@@ -101,11 +119,10 @@ const ByNowPage = () => {
                                     <div
                                         key={size}
                                         onClick={() => setSelectedSize(size)}
-                                        className={`flex items-center justify-center font-bold w-8 h-8 border-2 rounded-[4px] cursor-pointer${
-                                            selectedSize === size
+                                        className={`flex items-center justify-center font-bold w-8 h-8 border-2 rounded-[4px] cursor-pointer${selectedSize === size
                                                 ? '!bg-[#DB4444]'
                                                 : 'bg-[#DB4444] text-black border-[#808080]'
-                                        }`}
+                                            }`}
                                     >
                                         <h6 className="text-sm">{size}</h6>
                                     </div>

@@ -2,6 +2,7 @@ import React from 'react'
 import Container from '../Component/Container'
 import { useState } from "react";
 import Button from '../Component/Button'
+import BreadCrumb from '../Component/BreadCrumb';
 
 
 
@@ -10,6 +11,7 @@ const Account = () => {
     return (
         <>
             <Container>
+                <BreadCrumb/>
                 <div className='flex justify-between font-medium py-[80px]'>
                     <h6>My Account</h6>
                     <h6>Welcone! <span className='text-[#DB4444]'>Shihab Hosen</span></h6>

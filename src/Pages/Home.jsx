@@ -24,7 +24,7 @@ const Home = () => {
             <New />
             <Delevery />  
             {/* <ErrorPage/> */}
-            <ByNowPage/>
+            {/* <ByNowPage/> */}
         </>
     )
 }

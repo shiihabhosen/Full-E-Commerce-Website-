@@ -3,12 +3,14 @@ import Container from '../Component/Container'
 import { IoCallOutline } from "react-icons/io5";
 import { AiOutlineMail } from "react-icons/ai";
 import Button from '../Component/Button';
+import BreadCrumb from '../Component/BreadCrumb';
 
 
 const Contact = () => {
     return (
         <>
             <Container>
+                <BreadCrumb/>
                 <div className='w-full h-[458px] flex justify-between items-center mt-[140px]'>
                     {/* company details */}
                     <div className='w-[340px] h-full'>

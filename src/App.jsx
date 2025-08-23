@@ -1,13 +1,10 @@
 
-
-import Home from './Pages/Home'
-
-
+import Home from "./Pages/Home";
 
 const App = () => {
   return (
     <>
-     <Home/>
+      <Home/>
     </>
   )
 }

@@ -12,6 +12,7 @@ import team3 from '../assets/team3.png'
 
 import Slider from "react-slick";
 import Delevery from '../Component/Delevery'
+import BreadCrumb from '../Component/BreadCrumb'
 
 
 
@@ -27,6 +28,7 @@ const About = () => {
   return (
     <>
       <Container>
+        <BreadCrumb/>
         <div className='mt-[143px]'>
           <div className='flex justify-between items-center w-full h-[609px]'>
             <div className='w-[525px] h-[336px]'>

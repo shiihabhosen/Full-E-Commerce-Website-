@@ -13,6 +13,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { FaArrowRight, FaArrowLeft } from "react-icons/fa";
 import { NavLink } from 'react-router';
 import Timer from './Timer';
+import PropsCard from './PropsCard';
 
 function SampleNextArrow({ onClick }) {
     return (
@@ -89,11 +90,10 @@ const FlashSalesProduct = () => {
                 />
                 <Timer/>
                 <div>
-                 
                 </div>
                 <div className="pt-[50px] w-full ">
                     <Slider {...settings}>
-                        <ProductCard
+                        <PropsCard
                             img={Gamepad}
                             discounttext="-40%"
                             productName="HAVIT HV-G92 Gamepad"
@@ -101,7 +101,7 @@ const FlashSalesProduct = () => {
                             oldprice="$160"
                             reviwretting="(88)"
                         />
-                        <ProductCard
+                        <PropsCard
                             img={Keyboard}
                             discounttext="-40%"
                             productName="HAVIT HV-KB395L Keyboard"
@@ -109,7 +109,7 @@ const FlashSalesProduct = () => {
                             oldprice="$160"
                             reviwretting="(88)"
                         />
-                        <ProductCard
+                        <PropsCard
                             img={Monitor}
                             discounttext="-40%"
                             productName="Acer Nitro Monitor"
@@ -117,7 +117,7 @@ const FlashSalesProduct = () => {
                             oldprice="$160"
                             reviwretting="(88)"
                         />
-                        <ProductCard
+                        <PropsCard
                             img={Chair}
                             discounttext="-40%"
                             productName="Ergonomic Gaming Chair"
